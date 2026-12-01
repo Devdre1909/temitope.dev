@@ -3,16 +3,24 @@ import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
+import { blogSections } from "../../config";
 
 export async function getStaticPaths() {
     const posts = await getCollection("blog");
-    return posts.map((post) => ({
-        params: { slug: post.id },
-        props: { post },
-    }));
+    const sections = Object.entries(blogSections);
+    return posts.map((post) => {
+        const [section, { title }] = sections.find(
+            ([, s]) => s.category === post.data.category,
+        )!;
+        return {
+            params: { section, slug: post.id },
+            props: { post, sectionTitle: title },
+        };
+    });
 }
 
-const { post } = Astro.props;
+const { post, sectionTitle } = Astro.props;
+const sectionHref = `/${Astro.params.section}`;
 const { Content } = await render(post);
 
 function formatDate(date: Date) {
@@ -38,14 +46,14 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
         <div class="max-w-3xl mx-auto">
             <!-- Back link -->
             <a
-                href="/blog"
-                class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-indigo-400 transition-colors mb-10"
+                href={sectionHref}
+                class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-accent-400 transition-colors mb-10"
                 data-reveal
             >
                 <span class="material-symbols-outlined text-[18px]"
                     >arrow_back</span
                 >
-                Back to Blog
+                Back to {sectionTitle}
             </a>
 
             <!-- Post header -->
@@ -95,13 +103,13 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
             <!-- Bottom navigation -->
             <div class="mt-16 pt-8 border-t border-gray-800">
                 <a
-                    href="/blog"
-                    class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-indigo-400 transition-colors"
+                    href={sectionHref}
+                    class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-accent-400 transition-colors"
                 >
                     <span class="material-symbols-outlined text-[18px]"
                         >arrow_back</span
                     >
-                    All Posts
+                    All {sectionTitle} posts
                 </a>
             </div>
         </div>

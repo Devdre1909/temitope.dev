@@ -1,9 +1,9 @@
 ---
-import { siteConfig } from "../config";
+import { siteConfig, socialHandles } from "../config";
 ---
 
-<header class="pt-12 pb-20 md:pt-20 md:pb-32 px-6">
-  <div class="max-w-6xl mx-auto">
+<header class="pt-12 pb-20 md:pt-20 md:pb-32">
+  <div class="max-w-6xl mx-auto px-6">
     <h1
       class="text-5xl md:text-7xl font-bold mb-6 text-white leading-tight tracking-tight"
       data-reveal
@@ -20,8 +20,8 @@ import { siteConfig } from "../config";
       products for fintech, education, and e-commerce — specializing in React Native (Expo), Next.js,
       and event-driven architectures.
     </p>
-    <p class="text-sm text-gray-500 mb-10" data-reveal data-reveal-delay="2">
-      Ibadan, Nigeria · Remote (UTC+1) · <span class="text-emerald-400">Open to remote roles</span>
+    <p class="text-sm text-gray-400 mb-10" data-reveal data-reveal-delay="2">
+      Ibadan, Nigeria · Remote (UTC+1) · <span class="text-accent-400">Open to remote roles</span>
     </p>
     <div class="flex flex-wrap gap-4" data-reveal data-reveal-delay="3">
       <a
@@ -35,7 +35,7 @@ import { siteConfig } from "../config";
       </a>
       <a
         class="border border-gray-700 text-gray-300 hover:text-white hover:border-gray-500 px-6 py-3 rounded-full font-medium transition-colors flex items-center gap-2"
-        href="https://github.com/devdre1909"
+        href={socialHandles.github.url}
         target="_blank"
         rel="noopener noreferrer"
       >

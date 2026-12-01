@@ -21,11 +21,11 @@ const cards = [
   <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8">
     {cards.map((card) => (
       <a
-        class="group bg-bg-card p-8 rounded-2xl border border-gray-800 hover:border-indigo-500/50 transition-all hover:bg-bg-card-hover"
+        class="group bg-bg-card p-8 rounded-2xl border border-gray-800 hover:border-accent-500/50 transition-all hover:bg-bg-card-hover"
         href={card.href}
       >
         <div class="flex justify-between items-start mb-4">
-          <span class="material-symbols-outlined text-indigo-400 text-4xl group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-accent-400 text-4xl group-hover:scale-110 transition-transform">
             {card.icon}
           </span>
           <span class="material-symbols-outlined text-gray-600 group-hover:text-white transition-colors">

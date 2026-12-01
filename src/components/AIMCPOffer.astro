@@ -1,0 +1,62 @@
+---
+import { siteConfig } from "../config";
+
+const mailtoLink = `mailto:${siteConfig.email}?subject=${encodeURIComponent("AI & MCP Build Sprint")}`;
+
+const points = [
+  "One scoped AI feature or custom MCP server in TypeScript / Node.js",
+  "Wired into your existing API, auth, and database, with tests and handoff docs",
+  "Recent build: an internal MCP server at Pika Insights that lets the team query data in plain English from Claude",
+];
+---
+
+<section class="py-24 max-w-6xl mx-auto px-6" id="ai-mcp">
+  <div
+    class="rounded-2xl bg-bg-card border border-accent-500/30 p-8 md:p-12"
+    data-reveal
+  >
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 bg-accent-500/20 text-accent-300 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stars</span>
+        AI & MCP Build Sprint
+      </div>
+
+      <h2 class="text-3xl font-bold text-white mb-6 leading-tight">
+        Ship a production AI or MCP feature in 1–2 weeks — $2,000 flat
+      </h2>
+
+      <ul class="space-y-3 text-gray-300 mb-8">
+        {
+          points.map((point) => (
+            <li class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-accent-400 mt-0.5" aria-hidden="true">
+                check_circle
+              </span>
+              <span>{point}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="flex flex-wrap gap-4">
+        <a
+          href={siteConfig.bookingUrl || mailtoLink}
+          class="bg-white text-black hover:bg-gray-200 px-6 py-3 rounded-full font-medium transition-colors flex items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">{siteConfig.bookingUrl ? "event" : "mail"}</span>
+          {siteConfig.bookingUrl ? "Book a 15-min scope call" : "Email me to scope it"}
+        </a>
+        <a
+          href="/ai-mcp"
+          class="border border-gray-700 text-gray-300 hover:text-white hover:border-gray-500 px-6 py-3 rounded-full font-medium transition-colors flex items-center gap-2"
+        >
+          See scope, process & FAQ
+        </a>
+      </div>
+
+      <p class="text-sm text-gray-400 mt-6">
+        {siteConfig.email} · I reply within 24 hours
+      </p>
+    </div>
+  </div>
+</section>
