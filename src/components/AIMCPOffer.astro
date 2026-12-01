@@ -1,0 +1,120 @@
+---
+import { siteConfig } from "../config";
+
+const mailtoLink = `mailto:${siteConfig.email}?subject=${encodeURIComponent("AI / MCP Build Sprint")}`;
+---
+
+<section class="py-24 max-w-6xl mx-auto px-6" id="ai-mcp">
+  <div
+    class="rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-600/20 via-purple-600/10 to-bg-card border border-indigo-500/30 p-10 md:p-14"
+    data-reveal
+  >
+    <div class="max-w-4xl">
+      <div class="inline-flex items-center gap-2 bg-indigo-500/20 text-indigo-300 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+        <span class="material-symbols-outlined text-[18px]">stars</span>
+        Fixed-Fee Build Sprint
+      </div>
+      
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+        Ship a production AI or MCP feature in 1–2 weeks — $2,000 flat
+      </h2>
+      
+      <p class="text-xl md:text-2xl text-gray-300 mb-8 font-light leading-relaxed">
+        I help small SaaS teams and startups wire real AI features, tool-calling workflows, or custom MCP servers into existing TypeScript/Node.js products — without pulling your core team off the roadmap.
+      </p>
+
+      <div class="bg-bg-dark/50 rounded-xl p-6 md:p-8 mb-8 border border-gray-800">
+        <h3 class="text-xl font-bold text-white mb-4">What's included</h3>
+        <ul class="space-y-3 text-gray-300">
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-emerald-400 mt-0.5">check_circle</span>
+            <span>One scoped AI feature or custom MCP server built in TypeScript / Node.js (OpenAI, Claude, or local models)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-emerald-400 mt-0.5">check_circle</span>
+            <span>Auth, structured tool calling, error handling, and clean integration with your existing API and database</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-emerald-400 mt-0.5">check_circle</span>
+            <span>Deployed to staging/production with tests and clear handoff docs</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-emerald-400 mt-0.5">check_circle</span>
+            <span><strong class="text-white">Timeline:</strong> 7–14 days · <strong class="text-white">Terms:</strong> 50% upfront, 50% on delivery</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-bg-dark/50 rounded-xl p-6 md:p-8 mb-10 border border-gray-800">
+        <h3 class="text-xl font-bold text-white mb-4">Recent AI/MCP builds</h3>
+        <div class="space-y-4 text-gray-300">
+          <div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-indigo-400 mt-0.5">database</span>
+              <div>
+                <p class="font-semibold text-white">MCP server for natural-language database queries</p>
+                <p class="text-sm text-gray-400">Built at Pika Insights — serving 1,000+ businesses with real-time sales and inventory data access</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-purple-400 mt-0.5">psychology</span>
+              <div>
+                <p class="font-semibold text-white">AI Credit Summary (Array + OpenAI with caching)</p>
+                <p class="text-sm text-gray-400">Shipped during US contract at Thelix Holdings (CreditVeto) — reduced response time and API costs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-bg-dark/50 rounded-xl p-6 md:p-8 mb-10 border border-gray-800">
+        <h3 class="text-xl font-bold text-white mb-5">How it works</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-sm">1</div>
+              <h4 class="font-semibold text-white">Scope call</h4>
+            </div>
+            <p class="text-sm text-gray-400">15-minute call to lock in the exact deliverable</p>
+          </div>
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-sm">2</div>
+              <h4 class="font-semibold text-white">Build & preview</h4>
+            </div>
+            <p class="text-sm text-gray-400">Daily progress updates + a working staging preview</p>
+          </div>
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-sm">3</div>
+              <h4 class="font-semibold text-white">Handoff</h4>
+            </div>
+            <p class="text-sm text-gray-400">Final walkthrough once it's live</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <a
+          href={mailtoLink}
+          class="bg-white text-black hover:bg-gray-200 px-8 py-4 rounded-full font-semibold transition-colors flex items-center gap-2 text-lg"
+        >
+          <span class="material-symbols-outlined text-[20px]">schedule_send</span>
+          Start a sprint
+        </a>
+        <a
+          href="/ai-mcp"
+          class="border border-gray-600 text-gray-200 hover:text-white hover:border-gray-400 px-8 py-4 rounded-full font-semibold transition-colors flex items-center gap-2 text-lg"
+        >
+          Learn more
+        </a>
+      </div>
+      
+      <p class="text-sm text-gray-500 mt-6">
+        I reply within 24 hours
+      </p>
+    </div>
+  </div>
+</section>

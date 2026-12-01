@@ -1,0 +1,430 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { siteConfig } from "../config";
+
+const mailtoLink = `mailto:${siteConfig.email}?subject=${encodeURIComponent("AI / MCP Build Sprint")}`;
+
+const faqs = [
+  {
+    question: "What can you build in 1–2 weeks?",
+    answer:
+      "One well-scoped AI feature or MCP server: chatbot flows, structured tool calling (API calls, database queries, data transformations), RAG pipelines, OpenAI/Claude integration with function calling, custom MCP servers for existing APIs, or similar. If your scope is larger, we can discuss a phased approach.",
+  },
+  {
+    question: "What tech stack do you work with?",
+    answer:
+      "TypeScript, Node.js, Next.js, NestJS, Express, OpenAI SDK, Anthropic SDK, LangChain, and standard databases (PostgreSQL, MongoDB, MySQL). I integrate cleanly with existing REST or GraphQL APIs. If you use something else, let's talk — I adapt quickly.",
+  },
+  {
+    question: "Do you work with non-OpenAI models?",
+    answer:
+      "Yes. I work with Anthropic Claude, OpenAI, and can wire local models (Ollama, etc.) if that's your preference. The workflow patterns are similar across providers.",
+  },
+  {
+    question: "What if my feature takes longer than 2 weeks?",
+    answer:
+      "The 15-minute scope call ensures we lock in something achievable. If we discover mid-sprint that the scope was underestimated, I'll flag it immediately and we can either trim features or discuss an extension. No surprises.",
+  },
+  {
+    question: "Do you offer ongoing support after delivery?",
+    answer:
+      "The sprint includes handoff docs and a walkthrough. If you need post-delivery tweaks or maintenance, we can discuss a follow-on agreement — but the goal is to ship something you can own and extend yourself.",
+  },
+  {
+    question: "Can you integrate with our existing codebase?",
+    answer:
+      "Yes. I work directly in your repo (or a fork), follow your coding standards, and ensure clean integration with your existing API, auth, and database layer. You get a PR ready to merge.",
+  },
+];
+---
+
+<Layout
+  title="AI & MCP Build Sprint — $2,000 flat | Temitope Adegoke"
+  description="Ship a production AI feature or custom MCP server in 1–2 weeks. TypeScript/Node.js integration with OpenAI, Claude, or local models. Fixed-fee build sprint for SaaS teams and startups."
+>
+  <Navbar />
+
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 md:pt-32 md:pb-24 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <div
+          class="inline-flex items-center gap-2 bg-indigo-500/20 text-indigo-300 px-4 py-2 rounded-full text-sm font-semibold mb-6"
+          data-reveal
+        >
+          <span class="material-symbols-outlined text-[18px]">stars</span>
+          Fixed-Fee Build Sprint
+        </div>
+
+        <h1
+          class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight"
+          data-reveal
+          data-reveal-delay="1"
+        >
+          Ship a production AI or MCP feature in 1–2 weeks
+        </h1>
+
+        <p
+          class="text-2xl md:text-3xl font-bold text-white mb-6"
+          data-reveal
+          data-reveal-delay="2"
+        >
+          $2,000 flat
+        </p>
+
+        <p
+          class="text-xl text-gray-300 mb-10 leading-relaxed"
+          data-reveal
+          data-reveal-delay="3"
+        >
+          I help small SaaS teams and startups wire real AI features,
+          tool-calling workflows, or custom MCP servers into existing
+          TypeScript/Node.js products — without pulling your core team off the
+          roadmap.
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center" data-reveal data-reveal-delay="4">
+          <a
+            href={mailtoLink}
+            class="bg-white text-black hover:bg-gray-200 px-8 py-4 rounded-full font-semibold transition-colors flex items-center gap-2 text-lg"
+          >
+            <span class="material-symbols-outlined text-[20px]">schedule_send</span>
+            Book a 15-min scope call
+          </a>
+        </div>
+
+        <p class="text-sm text-gray-500 mt-6" data-reveal data-reveal-delay="5">
+          I reply within 24 hours
+        </p>
+      </div>
+    </section>
+
+    <!-- What's Included -->
+    <section class="py-16 md:py-24 px-6 bg-bg-card">
+      <div class="max-w-4xl mx-auto">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-white mb-10 text-center"
+          data-reveal
+        >
+          What's included
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div
+            class="bg-bg-dark rounded-xl p-6 border border-gray-800"
+            data-reveal
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="material-symbols-outlined text-indigo-400 text-[28px]"
+                >code</span
+              >
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  One scoped AI feature or MCP server
+                </h3>
+                <p class="text-gray-400">
+                  Built in TypeScript / Node.js with OpenAI, Claude, or local
+                  models
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-bg-dark rounded-xl p-6 border border-gray-800"
+            data-reveal
+            data-reveal-delay="1"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="material-symbols-outlined text-emerald-400 text-[28px]"
+                >lock</span
+              >
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  Clean integration
+                </h3>
+                <p class="text-gray-400">
+                  Auth, structured tool calling, error handling, and integration
+                  with your existing API and database
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-bg-dark rounded-xl p-6 border border-gray-800"
+            data-reveal
+            data-reveal-delay="2"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="material-symbols-outlined text-purple-400 text-[28px]"
+                >rocket_launch</span
+              >
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  Deployed & tested
+                </h3>
+                <p class="text-gray-400">
+                  Shipped to staging/production with tests and clear handoff
+                  docs
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-bg-dark rounded-xl p-6 border border-gray-800"
+            data-reveal
+            data-reveal-delay="3"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="material-symbols-outlined text-orange-400 text-[28px]"
+                >schedule</span
+              >
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  7–14 day delivery
+                </h3>
+                <p class="text-gray-400">
+                  50% upfront, 50% on delivery. Daily progress updates included
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Builds -->
+    <section class="py-16 md:py-24 px-6">
+      <div class="max-w-4xl mx-auto">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-white mb-10 text-center"
+          data-reveal
+        >
+          Recent AI/MCP builds
+        </h2>
+
+        <div class="space-y-6">
+          <div
+            class="bg-bg-card rounded-xl p-8 border border-gray-800"
+            data-reveal
+          >
+            <div class="flex items-start gap-4 mb-4">
+              <span
+                class="material-symbols-outlined text-indigo-400 text-[32px]"
+                >database</span
+              >
+              <div>
+                <h3 class="text-2xl font-bold text-white mb-2">
+                  MCP server for natural-language database queries
+                </h3>
+                <p class="text-gray-400 mb-3">
+                  Built at <a
+                    href="https://www.pikainsights.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-indigo-400 hover:underline">Pika Insights</a
+                  >
+                </p>
+                <p class="text-gray-300 leading-relaxed">
+                  Engineered an MCP server that lets business users query sales
+                  and inventory data in natural language. Serving 1,000+
+                  businesses with real-time access to their analytics without
+                  writing SQL.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-bg-card rounded-xl p-8 border border-gray-800"
+            data-reveal
+            data-reveal-delay="1"
+          >
+            <div class="flex items-start gap-4 mb-4">
+              <span
+                class="material-symbols-outlined text-purple-400 text-[32px]"
+                >psychology</span
+              >
+              <div>
+                <h3 class="text-2xl font-bold text-white mb-2">
+                  AI Credit Summary (Array + OpenAI with caching)
+                </h3>
+                <p class="text-gray-400 mb-3">
+                  Shipped during US contract at <a
+                    href="https://thelixholdings.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-purple-400 hover:underline"
+                    >Thelix Holdings (CreditVeto)</a
+                  >
+                </p>
+                <p class="text-gray-300 leading-relaxed">
+                  Integrated Array credit data with OpenAI ChatGPT, adding
+                  intelligent caching to reduce response time and API costs.
+                  Users get instant, human-readable credit summaries.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-16 md:py-24 px-6 bg-bg-card">
+      <div class="max-w-4xl mx-auto">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-white mb-10 text-center"
+          data-reveal
+        >
+          How it works
+        </h2>
+
+        <div class="space-y-8">
+          <div
+            class="flex items-start gap-6 bg-bg-dark rounded-xl p-8 border border-gray-800"
+            data-reveal
+          >
+            <div
+              class="flex-shrink-0 w-12 h-12 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-xl"
+            >
+              1
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-3">
+                15-minute scope call
+              </h3>
+              <p class="text-gray-300 leading-relaxed">
+                We lock in the exact deliverable: what you need, what success
+                looks like, and what's out of scope. I'll ask about your
+                existing stack, API surface, and deployment flow. You walk away
+                with a clear picture of what ships in 1–2 weeks.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="flex items-start gap-6 bg-bg-dark rounded-xl p-8 border border-gray-800"
+            data-reveal
+            data-reveal-delay="1"
+          >
+            <div
+              class="flex-shrink-0 w-12 h-12 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-xl"
+            >
+              2
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-3">
+                Daily progress updates + staging preview
+              </h3>
+              <p class="text-gray-300 leading-relaxed">
+                I work in your repo (or a fork) and push daily. You get async
+                updates and a working staging preview mid-sprint so there are no
+                surprises. If something needs to change, we catch it early.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="flex items-start gap-6 bg-bg-dark rounded-xl p-8 border border-gray-800"
+            data-reveal
+            data-reveal-delay="2"
+          >
+            <div
+              class="flex-shrink-0 w-12 h-12 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-xl"
+            >
+              3
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-3">
+                Final handoff and walkthrough
+              </h3>
+              <p class="text-gray-300 leading-relaxed">
+                Once it's live and tested, I walk you through the
+                implementation, handoff docs, and any maintenance notes. You get
+                a clean PR (or direct commit), tests, and everything you need to
+                own it going forward.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="py-16 md:py-24 px-6">
+      <div class="max-w-4xl mx-auto">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-white mb-10 text-center"
+          data-reveal
+        >
+          Common questions
+        </h2>
+
+        <div class="space-y-6">
+          {
+            faqs.map((faq, idx) => (
+              <div
+                class="bg-bg-card rounded-xl p-8 border border-gray-800"
+                data-reveal
+                data-reveal-delay={Math.min(idx, 5).toString()}
+              >
+                <h3 class="text-xl font-bold text-white mb-3">
+                  {faq.question}
+                </h3>
+                <p class="text-gray-300 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-24 px-6 bg-bg-card">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-white mb-6"
+          data-reveal
+        >
+          Ready to ship your AI feature?
+        </h2>
+        <p class="text-xl text-gray-300 mb-10" data-reveal data-reveal-delay="1">
+          Let's lock in scope and get started.
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center" data-reveal data-reveal-delay="2">
+          <a
+            href={mailtoLink}
+            class="bg-white text-black hover:bg-gray-200 px-8 py-4 rounded-full font-semibold transition-colors flex items-center gap-2 text-lg"
+          >
+            <span class="material-symbols-outlined text-[20px]">schedule_send</span>
+            Book a 15-min scope call
+          </a>
+          <a
+            href="/"
+            class="border border-gray-600 text-gray-200 hover:text-white hover:border-gray-400 px-8 py-4 rounded-full font-semibold transition-colors text-lg"
+          >
+            Back to home
+          </a>
+        </div>
+
+        <p class="text-sm text-gray-500 mt-6" data-reveal data-reveal-delay="3">
+          Email: <a href={mailtoLink} class="text-indigo-400 hover:underline"
+            >{siteConfig.email}</a
+          > · I reply within 24 hours
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

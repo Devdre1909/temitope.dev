@@ -1,7 +1,10 @@
 ---
 import { socialHandles } from "../config";
 
-const navLinks = [{ href: "/blog", label: "Blog" }];
+const navLinks = [
+  { href: "/ai-mcp", label: "AI/MCP Sprints", featured: true },
+  { href: "/blog", label: "Blog" },
+];
 ---
 
 <nav class="w-full bg-bg-dark animate-slide-down">
@@ -9,7 +12,14 @@ const navLinks = [{ href: "/blog", label: "Blog" }];
     <div class="flex items-center gap-8 text-sm font-medium text-gray-400">
       {
         navLinks.map((link) => (
-          <a class="hover:text-white transition-colors" href={link.href}>
+          <a
+            class={
+              link.featured
+                ? "text-indigo-400 hover:text-indigo-300 transition-colors font-semibold"
+                : "hover:text-white transition-colors"
+            }
+            href={link.href}
+          >
             {link.label}
           </a>
         ))
