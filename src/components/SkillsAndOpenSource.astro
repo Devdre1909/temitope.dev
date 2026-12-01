@@ -2,7 +2,7 @@
 const skillGroups = [
   {
     emoji: "<>",
-    emojiClass: "text-indigo-400",
+    emojiClass: "text-gray-300",
     title: "Frontend",
     items: [
       "React / Next.js",
@@ -44,7 +44,7 @@ const skillGroups = [
 const openSourceProjects = [
   {
     icon: "network_check",
-    iconBg: "bg-indigo-500/15 text-indigo-400",
+    iconBg: "bg-gray-800 text-gray-300",
     title: "Network Traffic Monitor",
     description:
       "Native macOS app for real-time network traffic monitoring and analysis.",
@@ -52,7 +52,7 @@ const openSourceProjects = [
   },
   {
     icon: "water_drop",
-    iconBg: "bg-blue-500/15 text-blue-400",
+    iconBg: "bg-gray-800 text-gray-300",
     title: "Watermark Studio",
     description:
       "Cross-platform app for watermarking with privacy focus. Zero server uploads.",
@@ -60,7 +60,7 @@ const openSourceProjects = [
   },
   {
     icon: "frame_source",
-    iconBg: "bg-emerald-500/15 text-emerald-400",
+    iconBg: "bg-gray-800 text-gray-300",
     title: "Dotenv Intellisense",
     description:
       "Popular VS Code extension for .env file autocomplete and IntelliSense.",
@@ -68,7 +68,7 @@ const openSourceProjects = [
   },
   {
     icon: "stadia_controller",
-    iconBg: "bg-purple-500/15 text-purple-400",
+    iconBg: "bg-gray-800 text-gray-300",
     title: "DevFest Ibadan Puzzle Game",
     description:
       "Interactive puzzle game built for Google DevFest Ibadan 2024.",
@@ -91,13 +91,14 @@ const openSourceProjects = [
                 {group.emojiClass ? (
                   <span
                     class={`font-mono font-bold text-lg ${group.emojiClass}`}
+                    aria-hidden="true"
                   >
                     {group.emoji}
                   </span>
                 ) : (
-                  <span class="text-lg">{group.emoji}</span>
+                  <span class="text-lg" aria-hidden="true">{group.emoji}</span>
                 )}
-                <h4 class="text-white font-bold">{group.title}</h4>
+                <h3 class="text-white font-bold">{group.title}</h3>
               </div>
               <ul class="space-y-2">
                 {group.items.map((item) => (
@@ -116,25 +117,6 @@ const openSourceProjects = [
     <div class="flex flex-col h-full" data-reveal data-reveal-delay="2">
       <div class="flex justify-between items-center mb-6">
         <h2 class="text-2xl font-bold text-white">Open Source</h2>
-        <div class="flex gap-2">
-          <button
-            id="oss-back"
-            class="w-10 h-10 rounded-full border border-gray-700 hover:bg-gray-800 text-white transition-colors inline-flex items-center justify-center"
-            aria-label="Previous project"
-          >
-            <span class="material-symbols-outlined text-[20px]">arrow_back</span
-            >
-          </button>
-          <button
-            id="oss-forward"
-            class="w-10 h-10 rounded-full border border-gray-700 bg-white text-black hover:bg-gray-200 transition-colors inline-flex items-center justify-center"
-            aria-label="Next project"
-          >
-            <span class="material-symbols-outlined text-[20px]"
-              >arrow_forward</span
-            >
-          </button>
-        </div>
       </div>
 
       <div class="flex flex-col gap-4 flex-1">
@@ -154,9 +136,9 @@ const openSourceProjects = [
                 </span>
               </div>
               <div>
-                <h4 class="text-white font-bold mb-1 group-hover:text-indigo-400 transition-colors">
+                <h3 class="text-white font-bold mb-1 group-hover:text-accent-400 transition-colors">
                   {project.title}
-                </h4>
+                </h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
                   {project.description}
                 </p>

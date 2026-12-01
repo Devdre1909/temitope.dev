@@ -19,6 +19,21 @@ export const socialHandles = {
   },
 } as const;
 
+// Each section is its own route (/blog, /faith) listing one post category
+export const blogSections = {
+  blog: {
+    category: "engineering",
+    title: "Blog",
+    description:
+      "Deep dives into software architecture, frontend performance patterns, and lessons from building products at scale.",
+  },
+  faith: {
+    category: "faith",
+    title: "Faith & Reflection",
+    description: "Notes and reflections on scripture, faith, and the Christian walk.",
+  },
+} as const;
+
 export const siteConfig = {
   name: "Temitope Adegoke",
   title: "Senior Frontend & React Native Engineer",
@@ -30,5 +45,7 @@ export const siteConfig = {
   },
   email: "adegoketemitope1909@gmail.com",
   canonicalUrl: "https://www.temitope.dev",
-  resumeUrl: "https://docs.google.com/document/d/1rSGPnZR-iseUdskzukjpou3AWpCsJxOFSfL4PLVLYa8/export?format=pdf",
+  // Scope-call booking page (Cal.com / Calendly). Empty = CTAs fall back to email.
+  bookingUrl: "https://cal.com/devtemitope/15min",
+  resumeUrl:"https://docs.google.com/document/d/1rSGPnZR-iseUdskzukjpou3AWpCsJxOFSfL4PLVLYa8/export?format=pdf",
 } as const;

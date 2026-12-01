@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", sans-serif;
+  /* Site accent (amber): used only for current / featured / act-here */
+  --color-accent-300: #ffc15e;
+  --color-accent-400: #f5a524;
+  --color-accent-500: #e08e0b;
+  --color-accent-600: #b86e00;
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-bg-dark: #121212;
   --color-bg-card: #1E1E1E;
   --color-bg-alt: #18181b;
@@ -41,14 +47,15 @@
   }
 }
 
-[data-reveal] {
+/* Hidden only once JS has marked <html class="js">, so no-JS visitors still see content */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-reveal].revealed {
+.js [data-reveal].revealed {
   opacity: 1;
   transform: translateY(0);
 }
@@ -139,14 +146,14 @@
 }
 
 .prose-dark a {
-  color: #818cf8;
+  color: var(--color-accent-400);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s;
 }
 
 .prose-dark a:hover {
-  color: #a5b4fc;
+  color: var(--color-accent-300);
 }
 
 .prose-dark strong {
@@ -177,7 +184,7 @@
 }
 
 .prose-dark blockquote {
-  border-left: 3px solid #818cf8;
+  border-left: 3px solid var(--color-accent-500);
   padding-left: 1.25rem;
   margin: 1.5rem 0;
   color: #9ca3af;
@@ -186,7 +193,7 @@
 
 .prose-dark code {
   background: #1e1e1e;
-  color: #a5b4fc;
+  color: #e5e7eb;
   padding: 0.15rem 0.4rem;
   border-radius: 0.375rem;
   font-size: 0.9em;
@@ -218,4 +225,13 @@
 .prose-dark img {
   border-radius: 0.75rem;
   margin: 2rem 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .animate-slide-down {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
 }

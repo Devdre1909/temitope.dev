@@ -3,22 +3,18 @@ import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
+import { blogSections } from "../../config";
 
-const allPosts = (await getCollection("blog"))
-    .filter((post) => !post.data.draft)
+export function getStaticPaths() {
+    return Object.keys(blogSections).map((section) => ({ params: { section } }));
+}
+
+const section = Astro.params.section as keyof typeof blogSections;
+const { title, description, category } = blogSections[section];
+
+const posts = (await getCollection("blog"))
+    .filter((post) => !post.data.draft && post.data.category === category)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const selectedCategory = Astro.url.searchParams.get("category") || "all";
-
-const posts = selectedCategory === "all" 
-    ? allPosts 
-    : allPosts.filter((post) => post.data.category === selectedCategory);
-
-const categories = [
-    { value: "all", label: "All Posts" },
-    { value: "engineering", label: "Engineering" },
-    { value: "faith", label: "Faith & Reflection" },
-];
 
 function formatDate(date: Date) {
     return date.toLocaleDateString("en-US", {
@@ -29,10 +25,7 @@ function formatDate(date: Date) {
 }
 ---
 
-<Layout
-    title="Blog — Temitope"
-    description="Technical articles on fullstack engineering, architecture, and building products at scale."
->
+<Layout title={`${title} — Temitope`} description={description}>
     <Navbar />
 
     <main class="pt-12 pb-24 px-6">
@@ -41,35 +34,19 @@ function formatDate(date: Date) {
                 <h1
                     class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"
                 >
-                    Blog
+                    {title}
                 </h1>
-                <p class="text-lg text-gray-400 max-w-xl font-light mb-8">
-                    Deep dives into software architecture, frontend performance
-                    patterns, and lessons from building products at scale.
+                <p class="text-lg text-gray-400 max-w-xl font-light">
+                    {description}
                 </p>
-                
-                <div class="flex flex-wrap gap-2">
-                    {categories.map((cat) => (
-                        <a
-                            href={cat.value === "all" ? "/blog" : `/blog?category=${cat.value}`}
-                            class={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                                selectedCategory === cat.value
-                                    ? "bg-indigo-500 text-white"
-                                    : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
-                            }`}
-                        >
-                            {cat.label}
-                        </a>
-                    ))}
-                </div>
             </div>
 
             <div class="flex flex-col gap-6">
                 {
                     posts.map((post) => (
                         <a
-                            href={`/blog/${post.id}`}
-                            class="group block bg-bg-card p-8 rounded-2xl border border-gray-800 hover:border-indigo-500/50 transition-all hover:bg-bg-card-hover"
+                            href={`/${section}/${post.id}`}
+                            class="group block bg-bg-card p-8 rounded-2xl border border-gray-800 hover:border-accent-500/50 transition-all hover:bg-bg-card-hover"
                             data-reveal
                         >
                             <div class="flex justify-between items-start mb-3">
@@ -83,7 +60,7 @@ function formatDate(date: Date) {
                                     arrow_outward
                                 </span>
                             </div>
-                            <h2 class="text-2xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">
+                            <h2 class="text-2xl font-bold text-white mb-2 group-hover:text-accent-400 transition-colors">
                                 {post.data.title}
                             </h2>
                             <p class="text-gray-400 mb-4 leading-relaxed">

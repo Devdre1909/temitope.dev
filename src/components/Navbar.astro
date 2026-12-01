@@ -2,22 +2,31 @@
 import { socialHandles } from "../config";
 
 const navLinks = [
-  { href: "/ai-mcp", label: "AI/MCP Sprints", featured: true },
+  { href: "/", label: "Home" },
+  { href: "/ai-mcp", label: "AI & MCP Sprint", featured: true },
   { href: "/blog", label: "Blog" },
+  { href: "/faith", label: "Faith" },
 ];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 ---
 
 <nav class="w-full bg-bg-dark animate-slide-down">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <div class="flex items-center gap-8 text-sm font-medium text-gray-400">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 md:gap-x-8 text-sm font-medium text-gray-400">
       {
         navLinks.map((link) => (
           <a
             class={
               link.featured
-                ? "text-indigo-400 hover:text-indigo-300 transition-colors font-semibold"
-                : "hover:text-white transition-colors"
+                ? "text-accent-400 hover:text-accent-300 transition-colors font-semibold"
+                : isActive(link.href)
+                  ? "text-white transition-colors"
+                  : "hover:text-white transition-colors"
             }
+            aria-current={isActive(link.href) ? "page" : undefined}
             href={link.href}
           >
             {link.label}
